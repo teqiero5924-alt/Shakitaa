@@ -1,0 +1,106 @@
+.contenedor-Testimonio {
+  background: linear-gradient(145deg, rgba(28, 26, 36, 0.95) 0%, rgba(20, 18, 28, 0.98) 100%);
+  color: #f0e6d8;
+  border: 1px solid rgba(218, 165, 32, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  max-width: 640px;
+  width: 100%;
+  margin: 0;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  text-align: left;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease,
+              border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.contenedor-Testimonio::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.contenedor-Testimonio:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(218, 165, 32, 0.15);
+  border-color: rgba(218, 165, 32, 0.5);
+}
+
+.contenedor-Testimonio:hover::before {
+  opacity: 1;
+}
+
+.contenedor-Testimonio:hover .imagen-Testimonio {
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(218, 165, 32, 0.25);
+}
+
+.imagen-Testimonio {
+  width: 140px;
+  height: 140px;
+  min-width: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(218, 165, 32, 0.5);
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease,
+              border-color 0.3s ease;
+}
+
+.contenido-texto-testimonio {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.subtitulo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35em;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #e8dcc8;
+  letter-spacing: 0.02em;
+}
+
+.capitan-Testimonio {
+  font-size: 0.95em;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: rgba(218, 165, 32, 0.95);
+}
+
+.descripcion {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0;
+  color: rgba(240, 230, 216, 0.9);
+}
+
+/* Responsive: en pantallas pequeñas se apila verticalmente */
+@media (max-width: 600px) {
+  .contenedor-Testimonio {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .imagen-Testimonio {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+  }
+}

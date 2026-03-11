@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-size: 18px;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fondo con gradiente animado y patrón sutil */
+body {
+  background: linear-gradient(135deg, #0a0a12 0%, #1a1520 30%, #0d0d18 60%, #15102a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(218, 165, 32, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(180, 50, 50, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.App {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.contenedor-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 24px 80px;
+}
+
+/* Layout: 2 testimonios a la izquierda, 1 a la derecha */
+.contenedor-testimonios {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.columna-izquierda {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex: 1;
+  max-width: 420px;
+}
+
+.columna-derecha {
+  display: flex;
+  align-items: center;
+  max-width: 420px;
+}
+
+.contenedor-principal h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #f5e6c8;
+  text-shadow: 0 0 30px rgba(218, 165, 32, 0.3);
+  max-width: 900px;
+  line-height: 1.1;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 20px rgba(218, 165, 32, 0.2), 0 2px 4px rgba(0,0,0,0.3); }
+  to   { text-shadow: 0 0 40px rgba(218, 165, 32, 0.4), 0 4px 8px rgba(0,0,0,0.4); }
+}
+
+/* Animación escalonada de las tarjetas */
+.contenedor-principal .contenedor-Testimonio {
+  animation: cardEntrada 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.columna-izquierda .contenedor-Testimonio:nth-child(1) { animation-delay: 0.15s; }
+.columna-izquierda .contenedor-Testimonio:nth-child(2) { animation-delay: 0.35s; }
+.columna-derecha .contenedor-Testimonio { animation-delay: 0.55s; }
+
+@keyframes cardEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .contenedor-testimonios {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .columna-izquierda,
+  .columna-derecha {
+    max-width: 100%;
+    width: 100%;
+  }
+}
